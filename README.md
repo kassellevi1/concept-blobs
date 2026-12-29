@@ -74,3 +74,7 @@ The whole method is in [`concept_blobs.py`](concept_blobs.py).
   year      = {2027}
 }
 ```
+
+## License
+
+The code is released under the [MIT License](LICENSE).
