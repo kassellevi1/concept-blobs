@@ -6,6 +6,10 @@
 
 **The Geometry of Concepts and Attribute Binding in Foundation Models**
 
+Levi Kassel, Meir Yossef Levi, Guy Gilboa
+
+Technion – Israel Institute of Technology
+
 ICLR 2027
 
 <img src="assets/teaser.png" alt="Concept prototypes and samples from their blobs" width="720">
@@ -59,3 +63,14 @@ The concepts in the scene are given, not inferred. `k` can be at most min(n - 1,
 objects, pass three parts to `and_residuals`, four blobs to `decompose`, and `w_sum_max=5`.
 
 The whole method is in [`concept_blobs.py`](concept_blobs.py).
+
+## Citation
+
+```bibtex
+@inproceedings{kassel2027conceptblobs,
+  title     = {Concept-Blobs: The Geometry of Concepts and Attribute Binding in Foundation Models},
+  author    = {Kassel, Levi and Levi, Meir Yossef and Gilboa, Guy},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}
+```
