@@ -16,17 +16,17 @@ ICLR 2027
 
 </div>
 
-A concept is not a single vector but a *blob* in embedding space: a mean, a rank-k PCA subspace and
-a Mahalanobis radius. Points inside the blob are instances of the concept with different colors,
-materials, sizes and positions.
+A concept is not a single vector but a ***blob*** in embedding space: a **mean**, a **rank-*k* PCA
+subspace** and a **Mahalanobis radius**. Points inside the blob are instances of the concept with
+different *colors*, *materials*, *sizes* and *positions*.
 
 ## Scenes are sums of blobs
 
 <p align="center"><img src="assets/minkowski.png" alt="Scaled Minkowski sum of concept blobs" width="560"></p>
 
-A scene embedding is a weighted sum of one point from each object's blob, plus a point from a
-relational "and" blob. Finding these points is a convex problem (SOCP), and it gives back one
-embedding per object, with that object's own attributes:
+A scene embedding is a **weighted sum** of one point from each object's blob, plus a point from a
+relational ***"and"* blob**. Finding these points is a **convex problem** (SOCP), and it gives back
+**one embedding per object**, with *that object's own attributes*:
 
 <p align="center"><img src="assets/decomposition.png" alt="Scenes and their recovered objects, decoded with unCLIP" width="640"></p>
 
@@ -58,9 +58,6 @@ out = decompose(e, [cube, sphere, and_blob])
 out.x[0], out.x[1]   # recovered cube and sphere embeddings
 out.w                # weights of cube, sphere, "and"
 ```
-
-The concepts in the scene are given, not inferred. `k` can be at most min(n - 1, d). For three
-objects, pass three parts to `and_residuals`, four blobs to `decompose`, and `w_sum_max=5`.
 
 The whole method is in [`concept_blobs.py`](concept_blobs.py).
 

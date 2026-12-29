@@ -29,7 +29,7 @@ class Decomposition(NamedTuple):
 
 
 def fit_blob(Z: np.ndarray, k: int, percentile: float = 95.0) -> Blob:
-    """Fit a rank-k blob to samples Z (n, d). k=0 keeps only the mean."""
+    """Fit a rank-k blob to samples Z (n, d), k <= min(n - 1, d). k=0 keeps only the mean."""
     Z = np.asarray(Z, dtype=np.float64)
     n, d = Z.shape
     if not 0 <= k <= min(n - 1, d):
@@ -68,6 +68,9 @@ def decompose(e: np.ndarray, blobs: Sequence[Blob], w_min: float = 0.05,
                        w_c >= w_min,  sum_c w_c <= w_sum_max
 
     and each component is x_c = mu_c + U_c beta_c / w_c.
+
+    The concepts in the scene are given, not inferred. For three objects, pass three
+    parts to and_residuals, four blobs here ([a, b, c, and]) and w_sum_max=5.
     """
     e = np.asarray(e, dtype=np.float64)
     w = cp.Variable(len(blobs))
